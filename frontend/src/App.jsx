@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 
+const BASE_URL = "https://grievance-backend-5v0c.onrender.com";
+
 function App() {
   const [isLogin, setIsLogin] = useState(false);
   const [token, setToken] = useState(localStorage.getItem("token"));
@@ -19,7 +21,7 @@ function App() {
   const handleRegister = async (e) => {
     e.preventDefault();
 
-    const res = await fetch("http://localhost:5000/api/register", {
+    const res = await fetch(`${BASE_URL}/api/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -35,7 +37,7 @@ function App() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    const res = await fetch("http://localhost:5000/api/login", {
+    const res = await fetch(`${BASE_URL}/api/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -64,7 +66,7 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const res = await fetch("http://localhost:5000/api/grievances", {
+    const res = await fetch(`${BASE_URL}/api/grievances`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -85,7 +87,7 @@ function App() {
 
   // FETCH ALL
   const fetchGrievances = async () => {
-    const res = await fetch("http://localhost:5000/api/grievances/all", {
+    const res = await fetch(`${BASE_URL}/api/grievances/all`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -98,7 +100,7 @@ function App() {
   // SEARCH
   const handleSearch = async () => {
     const res = await fetch(
-      `http://localhost:5000/api/grievances/search?title=${search}`,
+      `${BASE_URL}/api/grievances/search?title=${search}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -112,7 +114,7 @@ function App() {
 
   // DELETE
   const handleDelete = async (id) => {
-    await fetch(`http://localhost:5000/api/grievances/${id}`, {
+    await fetch(`${BASE_URL}/api/grievances/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`
@@ -128,7 +130,7 @@ function App() {
 
     if (!newStatus) return;
 
-    await fetch(`http://localhost:5000/api/grievances/${id}`, {
+    await fetch(`${BASE_URL}/api/grievances/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -258,13 +260,8 @@ function App() {
           <p><b>Category:</b> {g.category}</p>
           <p><b>Status:</b> {g.status}</p>
 
-          <button onClick={() => handleUpdate(g._id)}>
-            Update
-          </button>
-
-          <button onClick={() => handleDelete(g._id)}>
-            Delete
-          </button>
+          <button onClick={() => handleUpdate(g._id)}>Update</button>
+          <button onClick={() => handleDelete(g._id)}>Delete</button>
         </div>
       ))}
     </div>
